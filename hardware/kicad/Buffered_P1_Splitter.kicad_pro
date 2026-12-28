@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "3"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -662,13 +662,18 @@
       {
         "filename": "Buffered_P1_Splitter.kicad_sch",
         "name": "Buffered_P1_Splitter",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "16ada055-7074-4229-8716-15cfe76d6dcf"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "16ada055-7074-4229-8716-15cfe76d6dcf",
+      "Buffered_P1_Splitter"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
