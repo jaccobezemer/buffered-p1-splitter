@@ -70,7 +70,9 @@ class P1Reader {
      * rate configured).
      */
     P1Reader(Stream *stream, uint8_t req_pin)
-      : stream(stream), req_pin(req_pin), once(false), state(State::DISABLED_STATE) {
+      : stream(stream), req_pin(req_pin), _available(false), once(false), state(State::DISABLED_STATE),
+        CRCstr("!") {  // * CRCstr starts with "!" (Jacco Bezemer, 28-12-2026): before, it was empty until
+                       // * the first clear(), so the first telegram after power-up was sent without "!"
       pinMode(req_pin, OUTPUT);
       digitalWrite(req_pin, LOW);
     }
@@ -165,7 +167,16 @@ class P1Reader {
                 this->state = State::READING_STATE;
                 // Include the / in the CRC
                 this->crc = _crc16_update(0, c);
-                this->clear();
+                // * changed by Jacco Bezemer, 28-12-2026
+                // * Always start a new message with an empty buffer. clear() only empties the
+                // * buffer when a valid message is available, so after a message with a wrong
+                // * CRC the old data stayed in the buffer and the next telegram was appended to
+                // * it (and a second CRC to CRCstr). That combined telegram was then forwarded
+                // * and rejected by the connected devices.
+                this->buffer = "";
+                this->CRCstr = "!";
+                this->_available = false;
+                // * end change
               }
               break;
             case State::READING_STATE:

@@ -19,18 +19,62 @@
 
 P1Reader reader(&Serial,P1_DR);
 
-const int blinkTime = 100;            // must be less than telegram interval!
-unsigned long time_now = 0;
+#define STORE_SIZE  1800   // maximum telegram length including "/", "!" and CRC
+#define MAX_AGE_MS  5000   // a stored telegram older than this is not sent on request
 
-// Send one character to every port in the list
-static void sendToAll(Stream *ports[], uint8_t n, char c) {
-  for (uint8_t p = 0; p < n; p++) ports[p]->write(c);
+const unsigned long blinkTime = 100;  // on time of the green LED after a received telegram
+
+// The last valid telegram, ready to be sent ("/" + data + "!" + CRC + CR LF).
+// A port that raises its data request line gets this telegram immediately,
+// so it never has to wait for the next telegram from the meter.
+char store[STORE_SIZE];
+unsigned int storeLen = 0;            // 0 = no telegram stored
+unsigned long storedAt = 0;           // millis() when the telegram was stored
+
+// Every output port sends on its own, without blocking, from its own position in store.
+// This way the UARTs transmit in parallel and a port can start at any moment.
+struct Port {
+  UartClass *uart;
+  uint8_t dr;                         // data request input
+  uint8_t led;                        // data request LED
+  bool lastDr;                        // DR level in the previous loop, to detect a new request
+  int pos;                            // next byte of store to send, -1 = not sending
+};
+
+Port ports[] = {
+  { &Serial1, P2_DR, P2_LED, false, -1 },  // UART1: Tx = PC0
+  { &Serial2, P3_DR, P3_LED, false, -1 },  // UART2: Tx = PF0
+  { &Serial3, P4_DR, P4_LED, false, -1 },  // UART3: Tx = PB0
+  { &Serial,  P5_DR, P5_LED, false, -1 },  // UART0: Tx = PA0, its Rx receives the P1 telegram
+};
+const uint8_t NPORTS = sizeof(ports) / sizeof(ports[0]);
+
+bool greenOn = false;
+unsigned long greenOnAt = 0;
+
+// True when no port is sending, so store may be overwritten
+static bool allIdle() {
+  for (uint8_t i = 0; i < NPORTS; i++)
+    if (ports[i].pos >= 0) return false;
+  return true;
 }
 
-// Send a string to every port in the list, interleaved per character
-static void sendToAll(Stream *ports[], uint8_t n, const String &s) {
-  const unsigned int len = s.length();
-  for (unsigned int i = 0; i < len; i++) sendToAll(ports, n, s[i]);
+// Copy the telegram from the reader to store. The reader strips "/" at the start
+// and keeps "!" + CRC separately, so these are added back here.
+static bool storeTelegram() {
+  const String &raw = reader.raw();
+  const String &crc = reader.rawCRC();
+  const unsigned int len = 1 + raw.length() + crc.length();
+  if (len > STORE_SIZE) {             // does not fit: rather send nothing than half a telegram
+    storeLen = 0;
+    return false;
+  }
+  store[0] = '/';
+  memcpy(store + 1, raw.c_str(), raw.length());
+  memcpy(store + 1 + raw.length(), crc.c_str(), crc.length());
+  storeLen = len;
+  storedAt = millis();
+  return true;
 }
 
 void setup() {
@@ -81,42 +125,48 @@ void setup() {
 }
 
 void loop() {
-  time_now = millis();
-  //digitalWrite(P2_LED, digitalRead(P2_DR));
-  //digitalWrite(P3_LED, digitalRead(P3_DR));
-  //digitalWrite(P4_LED, digitalRead(P4_DR));    
-  if (digitalRead(P2_DR) == HIGH) analogWrite(P2_LED,BLUE_BRIGHTNESS);
-  else digitalWrite(P2_LED, LOW);
-  if (digitalRead(P3_DR) == HIGH) analogWrite(P3_LED,BLUE_BRIGHTNESS);
-  else digitalWrite(P3_LED, LOW);
-  if (digitalRead(P4_DR) == HIGH) analogWrite(P4_LED,BLUE_BRIGHTNESS);
-  else digitalWrite(P4_LED, LOW);
-  if (digitalRead(P5_DR) == HIGH) analogWrite(P5_LED,BLUE_BRIGHTNESS);
-  else digitalWrite(P5_LED, LOW);
-  reader.loop();                          // Allow the reader to check the serial buffer regularly
-  if (reader.available()) {               // A complete and correct telegram has been received
-    //digitalWrite(P1_LED, HIGH);
-    analogWrite(P1_LED,GREEN_BRIGHTNESS);
-    // Collect the ports that request data. P5 uses UART0 Tx (PA0); its Rx keeps receiving the P1 telegram.
-    Stream *ports[4];
-    uint8_t n = 0;
-    if (digitalRead(P2_DR) == HIGH) ports[n++] = &Serial1;
-    if (digitalRead(P3_DR) == HIGH) ports[n++] = &Serial2;
-    if (digitalRead(P4_DR) == HIGH) ports[n++] = &Serial3;
-    if (digitalRead(P5_DR) == HIGH) ports[n++] = &Serial;
-    if (n > 0) {
-      // Write byte by byte to all active ports in turn, so the UARTs transmit in parallel
-      // and every port receives the complete telegram at (almost) the same moment.
-      sendToAll(ports, n, '/');           // this was stripped from the stored telegram so it has to be sent ahead
-      sendToAll(ports, n, reader.raw());  // the telegram that was stored by the reader
-      sendToAll(ports, n, reader.rawCRC()); // this was stripped from the stored telegram so it has to be sent afterwards
-    }
-    reader.clear();                       // clears the stored telegram if we don't parse
-    if (millis() < (time_now + blinkTime)) { 
-      while(millis() < time_now + blinkTime){
-          //wait approx. [period] ms
-      }
-    }
-    digitalWrite(P1_LED, LOW);   // turn off the telegram stored led so we get notified of a new telegram
+  reader.loop();                          // read the bytes received from the meter
+
+  // 1. New valid telegram from the meter: store it and send it to every port that requests data.
+  //    If a port is still sending the previous telegram, wait until it is done (at most ~90 ms),
+  //    because store is in use. The reader keeps the new telegram until then.
+  if (reader.available() && allIdle()) {
+    const bool ok = storeTelegram();
+    reader.clear();
+    analogWrite(P1_LED, GREEN_BRIGHTNESS);
+    greenOn = true;
+    greenOnAt = millis();
+    if (ok)
+      for (uint8_t i = 0; i < NPORTS; i++)
+        if (digitalRead(ports[i].dr) == HIGH) ports[i].pos = 0;
+  }
+
+  // 2. Data request lines: LED follows DR. A port that raises DR gets the stored telegram at once,
+  //    if it is recent enough; otherwise it gets the next telegram from the meter.
+  const unsigned long now = millis();
+  for (uint8_t i = 0; i < NPORTS; i++) {
+    Port &p = ports[i];
+    const bool dr = digitalRead(p.dr) == HIGH;
+    if (dr) analogWrite(p.led, BLUE_BRIGHTNESS);
+    else digitalWrite(p.led, LOW);
+    if (dr && !p.lastDr && p.pos < 0 && storeLen > 0 && now - storedAt < MAX_AGE_MS)
+      p.pos = 0;
+    p.lastDr = dr;
+  }
+
+  // 3. Fill the transmit buffer of every sending port without blocking.
+  //    A started telegram is always sent completely, also when DR goes low meanwhile.
+  for (uint8_t i = 0; i < NPORTS; i++) {
+    Port &p = ports[i];
+    if (p.pos < 0) continue;
+    while ((unsigned int)p.pos < storeLen && p.uart->availableForWrite() > 0)
+      p.uart->write(store[p.pos++]);
+    if ((unsigned int)p.pos >= storeLen) p.pos = -1;
+  }
+
+  // 4. Green LED off again after blinkTime, without waiting
+  if (greenOn && millis() - greenOnAt >= blinkTime) {
+    digitalWrite(P1_LED, LOW);
+    greenOn = false;
   }
 }
