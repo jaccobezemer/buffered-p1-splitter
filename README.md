@@ -18,6 +18,14 @@ Each output port has its own data request line and its own blue LED that lights 
 
 ![PCB bottom](/media/PCB_bottom_view.png?raw=true "PCB bottom")
 
+## Enclosure
+
+![Enclosure](/hardware/behuizing/voorbeeld.png?raw=true "Enclosure")
+
+A 3D-printable wall-mount enclosure for PCB v3.0, designed in OpenSCAD. It consists of a base and a snap-on lid with holes for the LEDs. It has not been printed or test-fitted yet.
+
++ [Enclosure design and print files](/hardware/behuizing/ "Enclosure") (OpenSCAD source, STL files and assembly instructions in Dutch)
+
 ## Libraries Used
 
 + [Arduino Dutch Smart meter (DSMR) parser](https://github.com/matthijskooijman/arduino-dsmr) (slightly modified)
