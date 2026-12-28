@@ -22,6 +22,17 @@ P1Reader reader(&Serial,P1_DR);
 const int blinkTime = 100;            // must be less than telegram interval!
 unsigned long time_now = 0;
 
+// Send one character to every port in the list
+static void sendToAll(Stream *ports[], uint8_t n, char c) {
+  for (uint8_t p = 0; p < n; p++) ports[p]->write(c);
+}
+
+// Send a string to every port in the list, interleaved per character
+static void sendToAll(Stream *ports[], uint8_t n, const String &s) {
+  const unsigned int len = s.length();
+  for (unsigned int i = 0; i < len; i++) sendToAll(ports, n, s[i]);
+}
+
 void setup() {
 #ifdef USE_MONITOR
   Serial2.begin(115200,SERIAL_8N1);              //  UART2, now used for monitoring
@@ -86,25 +97,19 @@ void loop() {
   if (reader.available()) {               // A complete and correct telegram has been received
     //digitalWrite(P1_LED, HIGH);
     analogWrite(P1_LED,GREEN_BRIGHTNESS);
-    if (digitalRead(P2_DR) == HIGH) {
-      Serial1.print("/");                 // this whas stripped from the stored telegram so it has to be send ahead
-      Serial1.print(reader.raw());        // sends the telegram that whas stored by the reader
-      Serial1.print(reader.rawCRC());     // this whas stripped from the stored telegram so it has to be sent afterwards
-    }
-    if (digitalRead(P3_DR) == HIGH) {
-      Serial2.print("/");                 // this whas stripped from the stored telegram so it has to be send ahead
-      Serial2.print(reader.raw());        // sends the telegram that whas stored by the reader
-      Serial2.print(reader.rawCRC());     // this whas stripped from the stored telegram so it has to be sent afterwards
-    }
-    if (digitalRead(P4_DR) == HIGH) {
-      Serial3.print("/");                 // this whas stripped from the stored telegram so it has to be send ahead
-      Serial3.print(reader.raw());        // sends the telegram that whas stored by the reader
-      Serial3.print(reader.rawCRC());     // this whas stripped from the stored telegram so it has to be sent afterwards
-    }
-    if (digitalRead(P5_DR) == HIGH) {
-      Serial.print("/");                  // UART0 Tx (PA0): RX of this UART still receives the P1 telegram
-      Serial.print(reader.raw());
-      Serial.print(reader.rawCRC());
+    // Collect the ports that request data. P5 uses UART0 Tx (PA0); its Rx keeps receiving the P1 telegram.
+    Stream *ports[4];
+    uint8_t n = 0;
+    if (digitalRead(P2_DR) == HIGH) ports[n++] = &Serial1;
+    if (digitalRead(P3_DR) == HIGH) ports[n++] = &Serial2;
+    if (digitalRead(P4_DR) == HIGH) ports[n++] = &Serial3;
+    if (digitalRead(P5_DR) == HIGH) ports[n++] = &Serial;
+    if (n > 0) {
+      // Write byte by byte to all active ports in turn, so the UARTs transmit in parallel
+      // and every port receives the complete telegram at (almost) the same moment.
+      sendToAll(ports, n, '/');           // this was stripped from the stored telegram so it has to be sent ahead
+      sendToAll(ports, n, reader.raw());  // the telegram that was stored by the reader
+      sendToAll(ports, n, reader.rawCRC()); // this was stripped from the stored telegram so it has to be sent afterwards
     }
     reader.clear();                       // clears the stored telegram if we don't parse
     if (millis() < (time_now + blinkTime)) { 
