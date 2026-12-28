@@ -1,7 +1,7 @@
 # Smart DSMR P1 Splitter - 5 ports
 
 Device that splits the P1 port into four individually functioning P1 ports (P2, P3, P4 and P5).
-It will let four devices communicate with the DSMR P1 port at different intervals.
+It lets four devices read the DSMR P1 port, all at the same time or each at the interval that device needs.
 In my case I use this device to connect a HomeWizard P1 meter, an Alfen EV Charger load balancer, a Sessy Meter for a Sessy Battery and a Growatt PV inverter.
 
 Each output port has its own data request line and its own blue LED that lights up while that port requests data. The green LED lights up when a telegram is received from the meter.
