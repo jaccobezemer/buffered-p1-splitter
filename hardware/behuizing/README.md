@@ -6,7 +6,7 @@ Voor print v3.0 (79,9 × 27,7 mm). Buitenmaat 86,1 × 33,9 × 30,4 mm. Nog niet 
 
 | Bestand | Wat |
 |---|---|
-| `dsmr_splitter_behuizing.scad` | het ontwerp; alle maten staan bovenin |
+| `buffered_p1_splitter_behuizing.scad` | het ontwerp; alle maten staan bovenin |
 | `onderbak.stl`, `deksel.stl` | printklaar, liggen al goed |
 | `voorbeeld.png` | afbeelding |
 
