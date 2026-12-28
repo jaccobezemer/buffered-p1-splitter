@@ -12,3 +12,4 @@
 # Loose copies in the project root (tracked versions are in datasheets/)
 /ATmega4808-09-DataSheet-DS40002173C.pdf
 /ATmega4809 pinout.png
+.vscode/extensions.json
