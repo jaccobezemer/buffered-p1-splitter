@@ -1,4 +1,4 @@
-# Behuizing Smart DSMR Splitter, 5 poorten (OpenSCAD)
+# Behuizing Buffered P1 Splitter (OpenSCAD)
 
 ![Behuizing geopend](voorbeeld.png)
 

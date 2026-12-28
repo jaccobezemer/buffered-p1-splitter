@@ -1,4 +1,4 @@
-# Smart DSMR P1 Splitter - 5 ports
+# Buffered P1 Splitter
 
 Device that splits the P1 port into four individually functioning P1 ports (P2, P3, P4 and P5).
 It lets four devices read the DSMR P1 port, all at the same time or each at the interval that device needs.

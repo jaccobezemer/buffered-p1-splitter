@@ -1,4 +1,4 @@
-// Wandbehuizing voor de Smart DSMR Splitter met 5 poorten (print v3.0, 79,9 x 27,7 mm). Maten in mm.
+// Wandbehuizing voor de Buffered P1 Splitter (print v3.0, 79,9 x 27,7 mm). Maten in mm.
 // Onderbak met ophanggaten + deksel (klikt vast). Printbaar zonder support.
 //
 // De leds zitten op de soldeerzijde. De print ligt dus met de componenten naar de muur en
@@ -33,7 +33,7 @@ kop_d      = 8;      // ophanggat: schroefkop
 hals_d     = 4.2;    // ophanggat: schroefdraad
 
 /* [Opschrift] */
-titel      = "Smart DSMR Splitter";
+titel      = "Buffered P1 Splitter";
 namen      = ["P1 in", "P2 out", "P3 out", "P4 out", "P5 out"];
 tekst_draai = 0;     // [0, 180] 180 = leesbaar met de poorten naar boven
 

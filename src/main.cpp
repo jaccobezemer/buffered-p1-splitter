@@ -80,7 +80,7 @@ static bool storeTelegram() {
 void setup() {
 #ifdef USE_MONITOR
   Serial2.begin(115200,SERIAL_8N1);              //  UART2, now used for monitoring
-  Serial2.println("Smart Splitter for DSMR P1, Copyright 2022-2024, Jacco Bezemer");
+  Serial2.println("Buffered P1 Splitter, Copyright 2022-2024, Jacco Bezemer");
 #endif
   pinMode(P1_LED,OUTPUT);
   pinMode(P2_DR,INPUT);
