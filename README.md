@@ -17,7 +17,7 @@ The green LED flashes when a valid telegram is received from the meter. The blue
 
 ## Schematics
 
-![Schema](/media/Schematic_Smart_DSMR_Splitter_v3.0.svg?raw=true "Schema")
+![Schema](/media/Schematic_Buffered_P1_Splitter_v3.0.svg?raw=true "Schema")
 
 + [KiCad project](/hardware/kicad/ "KiCad project") (schematic, PCB and JLCPCB manufacturing files for v3.0)
 

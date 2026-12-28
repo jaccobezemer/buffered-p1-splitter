@@ -5,7 +5,7 @@
 	(uuid "16ada055-7074-4229-8716-15cfe76d6dcf")
 	(paper "A4")
 	(title_block
-		(title "Smart P1 Splitter - 5 ports")
+		(title "Buffered P1 Splitter")
 		(date "2026-12-12")
 		(rev "3")
 		(company "BITS")
@@ -5203,7 +5203,7 @@
 			(uuid "566b633c-d87f-408f-952b-b49e72220a41")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "D1")
 					(unit 1)
@@ -5282,7 +5282,7 @@
 			(uuid "7f59c3c8-e226-441d-a606-bf97d1b4f5d8")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR02")
 					(unit 1)
@@ -5388,7 +5388,7 @@
 			(uuid "d49b9773-a0b2-4cd1-a51d-099296dcffa8")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "P5")
 					(unit 1)
@@ -5518,7 +5518,7 @@
 			(uuid "07b63c9a-27c9-4793-9b8e-f77ac6ff9381")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "DR2")
 					(unit 1)
@@ -5648,7 +5648,7 @@
 			(uuid "5b4b3f0e-377c-45d6-af73-47cc3f46be3c")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "STORED1")
 					(unit 1)
@@ -5727,7 +5727,7 @@
 			(uuid "163e8519-e5a5-41c8-970e-6b4b047f81d3")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR07")
 					(unit 1)
@@ -5821,7 +5821,7 @@
 			(uuid "97f4803d-dce3-47af-b2cc-84593e575866")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R11")
 					(unit 1)
@@ -5900,7 +5900,7 @@
 			(uuid "bad3ab23-79a7-4e15-9a22-dd0051d45876")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR30")
 					(unit 1)
@@ -6030,7 +6030,7 @@
 			(uuid "8b8e87a7-a2d6-4a0d-aa55-ab97e5cb18d3")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "D2")
 					(unit 1)
@@ -6109,7 +6109,7 @@
 			(uuid "cdd01624-44f4-4a87-8f7e-1dd62fb59d48")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR22")
 					(unit 1)
@@ -6227,7 +6227,7 @@
 			(uuid "02b856b6-2203-4837-94c1-6c01cc3cf487")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "F1")
 					(unit 1)
@@ -6358,7 +6358,7 @@
 			(uuid "5aa536b7-d438-4c25-a0a6-ae392a587562")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "DR4")
 					(unit 1)
@@ -6437,7 +6437,7 @@
 			(uuid "9cedaf37-ff16-4826-b864-a93fa30d6637")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR04")
 					(unit 1)
@@ -6531,7 +6531,7 @@
 			(uuid "05746826-5bff-4566-99a7-e2ec2be908ef")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R7")
 					(unit 1)
@@ -6625,7 +6625,7 @@
 			(uuid "9960445f-faca-4472-b7d9-254d401a2ba9")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "C4")
 					(unit 1)
@@ -6756,7 +6756,7 @@
 			(uuid "78b5a5bd-6ac4-4a28-bec9-fe485ec3b49b")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "DR5")
 					(unit 1)
@@ -6850,7 +6850,7 @@
 			(uuid "fb45fc93-386f-4ab5-901a-95e9e1dca06b")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R8")
 					(unit 1)
@@ -6929,7 +6929,7 @@
 			(uuid "e1305ac7-6822-46bc-812f-a8fa24f09543")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR25")
 					(unit 1)
@@ -7008,7 +7008,7 @@
 			(uuid "e0d4659f-469f-4f11-a937-fabd79a67d84")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR06")
 					(unit 1)
@@ -7087,7 +7087,7 @@
 			(uuid "34f516ae-b968-45a4-bd9c-9736612f5693")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR31")
 					(unit 1)
@@ -7166,7 +7166,7 @@
 			(uuid "a52322c9-9be9-4d4f-bc92-8523fdad739e")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR05")
 					(unit 1)
@@ -7260,7 +7260,7 @@
 			(uuid "40cebde5-5d77-4ed2-a8e3-f8f8c1218c33")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R9")
 					(unit 1)
@@ -7339,7 +7339,7 @@
 			(uuid "2ce1c640-a42c-4d83-99c5-85a5b1d429cf")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR13")
 					(unit 1)
@@ -7445,7 +7445,7 @@
 			(uuid "07438ea5-e1da-48a7-860b-d0c6bce73d93")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "P3")
 					(unit 1)
@@ -7524,7 +7524,7 @@
 			(uuid "1b8f7cf7-b19f-40e6-9336-d5f638cc1253")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR32")
 					(unit 1)
@@ -7603,7 +7603,7 @@
 			(uuid "497544e8-4ef0-4ffe-93f3-c6bedf2fdeeb")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR29")
 					(unit 1)
@@ -7697,7 +7697,7 @@
 			(uuid "1d74ae13-5c87-4810-ae29-d9728116d82a")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R12")
 					(unit 1)
@@ -7791,7 +7791,7 @@
 			(uuid "7056a801-2217-43ca-900f-20cee6579620")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R5")
 					(unit 1)
@@ -7870,7 +7870,7 @@
 			(uuid "4d5873ae-7242-4d1c-adc4-e96e58413809")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR18")
 					(unit 1)
@@ -7949,7 +7949,7 @@
 			(uuid "df3978a4-9d0d-4b78-a346-93b74c15e0f5")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR19")
 					(unit 1)
@@ -8043,7 +8043,7 @@
 			(uuid "dd349bf3-b6d3-46e1-b761-cee3c89ac3ab")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "C3")
 					(unit 1)
@@ -8137,7 +8137,7 @@
 			(uuid "cd14c251-2932-4cb2-bccd-8314766fc3a4")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "USB1")
 					(unit 1)
@@ -8231,7 +8231,7 @@
 			(uuid "3d04c9b7-b8e9-4ee4-9224-e50806ee5817")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "C2")
 					(unit 1)
@@ -8310,7 +8310,7 @@
 			(uuid "fc4b244e-d960-40f5-89bb-2a331713b3d4")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR14")
 					(unit 1)
@@ -8389,7 +8389,7 @@
 			(uuid "d0c91fa3-691f-45cf-a343-8c18d82e410f")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR26")
 					(unit 1)
@@ -8468,7 +8468,7 @@
 			(uuid "e9fa5ff5-2d7d-4598-85af-501e32b9480b")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR23")
 					(unit 1)
@@ -8547,7 +8547,7 @@
 			(uuid "52d41e97-e36b-4b39-b8df-56460f7f3196")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR16")
 					(unit 1)
@@ -8653,7 +8653,7 @@
 			(uuid "99e79baf-f512-4db3-b9db-11fe5fcff97a")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "P4")
 					(unit 1)
@@ -8759,7 +8759,7 @@
 			(uuid "0bbb9db7-4919-4496-8b39-54c7fd99a1af")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "P2")
 					(unit 1)
@@ -8838,7 +8838,7 @@
 			(uuid "fd287be2-aa32-4323-8721-f142fc52510a")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR27")
 					(unit 1)
@@ -8917,7 +8917,7 @@
 			(uuid "0f63500a-8419-42a9-8bc0-3dfb2e89e24f")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR21")
 					(unit 1)
@@ -8996,7 +8996,7 @@
 			(uuid "41b5a73b-b932-4aa7-8d58-7c02b387e9d6")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR10")
 					(unit 1)
@@ -9075,7 +9075,7 @@
 			(uuid "a123fec8-fed4-446a-bf22-e37024e1e3e9")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR09")
 					(unit 1)
@@ -9181,7 +9181,7 @@
 			(uuid "bd21a864-5887-46ea-b401-324119cc33e6")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "P1")
 					(unit 1)
@@ -9275,7 +9275,7 @@
 			(uuid "0b21f886-3211-4dff-af16-1b1e99cf5955")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R6")
 					(unit 1)
@@ -9369,7 +9369,7 @@
 			(uuid "6d69c9f7-ae17-41c2-9abf-e4bdc53b8634")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "C1")
 					(unit 1)
@@ -9448,7 +9448,7 @@
 			(uuid "0c942007-cb0f-4bb6-aace-af4641520e53")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR11")
 					(unit 1)
@@ -9527,7 +9527,7 @@
 			(uuid "d8cf1111-053d-4571-88f6-261bb34917d9")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR28")
 					(unit 1)
@@ -9606,7 +9606,7 @@
 			(uuid "65cf3f8a-5c1c-47c2-9464-e0bf4308d978")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR15")
 					(unit 1)
@@ -9685,7 +9685,7 @@
 			(uuid "513260a9-e12e-4762-b6c8-8debe4b946ab")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR20")
 					(unit 1)
@@ -9816,7 +9816,7 @@
 			(uuid "92878af3-23e7-4dff-b79f-386f5408e0b0")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "DR3")
 					(unit 1)
@@ -9934,7 +9934,7 @@
 			(uuid "9998c279-1c48-4d8f-b06c-6ddf68ab158b")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "J1")
 					(unit 1)
@@ -10028,7 +10028,7 @@
 			(uuid "2b51feff-405a-40a9-a117-41984b6eebc0")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R10")
 					(unit 1)
@@ -10296,7 +10296,7 @@
 			(uuid "1f727788-ed4b-4ddc-ac66-83595aa15182")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "U1")
 					(unit 1)
@@ -10375,7 +10375,7 @@
 			(uuid "03d9183b-980b-48bb-a8fa-4b7a582837de")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR03")
 					(unit 1)
@@ -10454,7 +10454,7 @@
 			(uuid "d32b6d97-e002-4fd2-b2db-8e26a3a56909")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR12")
 					(unit 1)
@@ -10533,7 +10533,7 @@
 			(uuid "a742a113-c0f4-47f4-ada8-81ae39c3a3f9")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR24")
 					(unit 1)
@@ -10612,7 +10612,7 @@
 			(uuid "f6359547-40b1-4392-b98a-a2cf16b2b2e7")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR08")
 					(unit 1)
@@ -10691,7 +10691,7 @@
 			(uuid "5c51cfd1-9b51-4e74-860f-aaae3aa5b817")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR17")
 					(unit 1)
@@ -10785,7 +10785,7 @@
 			(uuid "58e06edb-2a88-410c-92fd-9af19f772563")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "R4")
 					(unit 1)
@@ -10864,7 +10864,7 @@
 			(uuid "47810638-618e-469f-89b9-30dad7e6d1fa")
 		)
 		(instances
-			(project "Smart_DSMR_Splitter"
+			(project "Buffered_P1_Splitter"
 				(path "/16ada055-7074-4229-8716-15cfe76d6dcf"
 					(reference "#PWR01")
 					(unit 1)

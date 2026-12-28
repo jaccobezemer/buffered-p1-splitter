@@ -4,7 +4,7 @@
 // De leds zitten op de soldeerzijde. De print ligt dus met de componenten naar de muur en
 // de soldeerzijde naar het deksel.
 // x en y zoals de SOLDEERZIJDE gezien, RJ12-poorten onder (oorsprong linksonder); z = 0 is de muur.
-// Posities komen uit Smart_DSMR_Splitter.kicad_pcb: x = 193,82 - x_kicad, y = 118,438 - y_kicad.
+// Posities komen uit Buffered_P1_Splitter.kicad_pcb: x = 193,82 - x_kicad, y = 118,438 - y_kicad.
 
 part = "samen"; // [samen, open, achterkant, onderbak, deksel, print, controle_bak, controle_deksel, controle_sluiting]
 
