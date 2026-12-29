@@ -1,3 +1,6 @@
+// Copyright Jacco Bezemer 2026. SPDX-License-Identifier: CERN-OHL-W-2.0 (zie hardware/LICENSE)
+// Bron: https://github.com/jaccobezemer/buffered-p1-splitter
+
 // Wandbehuizing voor de Buffered P1 Splitter (print v3.0, 79,9 x 27,7 mm). Maten in mm.
 // Onderbak met ophanggaten + deksel (klikt vast). Printbaar zonder support.
 //

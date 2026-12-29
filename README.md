@@ -41,4 +41,10 @@ A 3D-printable wall-mount enclosure for PCB v3.0, designed in OpenSCAD. It consi
 
 ## License
 
-All of the code in this project is licensed under the GNU General Public License v3.0 (GNU GPLv3) license.
+Copyright 2022-2026 Jacco Bezemer.
+
++ **Firmware** (everything outside `hardware/`, `media/` and `lib/`): [Mozilla Public License 2.0](/LICENSE)
++ **Hardware** (`hardware/` and `media/`: schematic, PCB, manufacturing files and enclosure): [CERN-OHL-W-2.0](/hardware/LICENSE)
++ **`lib/arduino-dsmr`**: by Matthijs Kooijman, MIT license; `crc16.h` has its own BSD-style license (see the notices in the source files)
+
+Use at your own risk: there is no warranty, see the license texts. Versions before 29 December 2026 were released under the GNU GPLv3.
